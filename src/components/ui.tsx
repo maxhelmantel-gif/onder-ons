@@ -116,11 +116,12 @@ export function Sheet({ title, onClose, children, hideTitle, wide }: { title: st
 export function Wordmark({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 font-round text-[1.375rem] leading-none font-bold tracking-tight ${className}`}>
-      {/* Twee buren achter één rond raam, tegelijk de twee O's. Bij één brandt licht. */}
-      <svg viewBox="4 4 56 56" className="h-8 shrink-0" aria-hidden="true">
-        <path fill="currentColor" fillRule="evenodd" d="M4 60V32a28 28 0 0 1 56 0v28ZM11 53V32a21 21 0 0 1 42 0v21Z" />
-        <circle cx="21.75" cy="42.25" r="9.5" fill="currentColor" />
-        <circle cx="42.25" cy="42.25" r="9.5" fill="#ebaa01" />
+      {/* Twee buren in een verlicht raam. Gemaakt door ChatGPT, zie public/logo.svg. */}
+      <svg viewBox="-136 -136 272 272" className="h-9 shrink-0" aria-hidden="true">
+        <path fill="#efae12" d="M-98-136H-8v88h-128v-50a38 38 0 0 1 38-38ZM8-136h90a38 38 0 0 1 38 38v50H8ZM-136-32H-8v168h-90a38 38 0 0 1-38-38ZM8-32h128V98a38 38 0 0 1-38 38H8Z" />
+        <circle cx="-56" cy="31" r="42" fill="currentColor" />
+        <circle cx="56" cy="48" r="39" fill="currentColor" />
+        <path fill="currentColor" d="M-124 136A68 77 0 0 1 12 136ZM-5 136A64 61 0 0 1 123 136Z" />
       </svg>
       Onder Ons
     </span>

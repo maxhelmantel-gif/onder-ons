@@ -73,7 +73,7 @@ function Shell({ newcomer, onWelcomed }: { newcomer: boolean; onWelcomed: () => 
 
       {/* zijbalk vanaf tablet */}
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-24 flex-col border-r border-line bg-white px-3 py-6 md:flex xl:w-60 xl:px-5 xl:py-9">
-        <a href="#/" aria-label="Onder Ons" className="mx-auto flex min-h-11 min-w-11 items-center justify-center rounded-lg xl:mx-2 xl:justify-start"><Wordmark className="max-xl:w-[1.8rem] max-xl:overflow-hidden max-xl:whitespace-nowrap" /></a>
+        <a href="#/" aria-label="Onder Ons" className="mx-auto flex min-h-11 min-w-11 items-center justify-center rounded-lg xl:mx-2 xl:justify-start"><Wordmark className="max-xl:w-9 max-xl:overflow-hidden max-xl:whitespace-nowrap" /></a>
         <nav aria-label={t.nav.label} className="mt-10 flex flex-col gap-1.5">
           {items.map((i) => link(i, 'flex min-h-12 items-center rounded-xl font-medium transition-colors duration-200 hover:bg-sky aria-[current=page]:bg-sky aria-[current=page]:font-semibold max-xl:min-h-16 max-xl:flex-col max-xl:justify-center max-xl:gap-1 max-xl:text-small xl:gap-3.5 xl:px-3.5'))}
         </nav>

@@ -25,7 +25,7 @@ Verder: `npm run build`, `npm run lint` en `npm test`. Elke push naar `main` rol
 | `src/lib/i18n.ts` | Alle teksten, Nederlands en Engels. |
 | `src/three/` | Het 3D-gebouw met eigen shaders. Volledig in code gemaakt, zonder kaart- of fotomateriaal. |
 | `src/components/FloorPlan.tsx` | De plattegrond per verdieping. |
-| `public/logo.svg` | Het logo: twee buren achter één rond raam, bij één brandt het licht. Idee uit fal.ai, strak nagetekend. |
+| `public/logo.svg` | Het logo: twee buren in een verlicht raam. Gemaakt door ChatGPT. |
 
 Statussen gaan vanzelf uit en uitnodigingen verdwijnen twee uur na de start. De confetti-ring van een nieuwe bewoner verdwijnt na 30 dagen. De demobewoners worden bij een later bezoek opnieuw klaargezet, zodat het huis niet leeg is.
 
