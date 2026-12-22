@@ -116,10 +116,11 @@ export function Sheet({ title, onClose, children, hideTitle, wide }: { title: st
 export function Wordmark({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 font-round text-[1.375rem] leading-none font-bold tracking-tight ${className}`}>
-      {/* De ronde kopgevel van de flat, met een raam waarvan één helft brandt. */}
-      <svg viewBox="8 6 48 54" className="h-8 shrink-0" aria-hidden="true">
-        <path fill="currentColor" fillRule="evenodd" d="M8 60V30a24 24 0 0 1 48 0v30ZM30 48V15.14A15 15 0 0 0 17 30v18Z" />
-        <path fill="#ebaa01" d="M34 48V15.14A15 15 0 0 1 47 30v18Z" />
+      {/* Twee buren achter één rond raam, tegelijk de twee O's. Bij één brandt licht. */}
+      <svg viewBox="4 4 56 56" className="h-8 shrink-0" aria-hidden="true">
+        <path fill="currentColor" fillRule="evenodd" d="M4 60V32a28 28 0 0 1 56 0v28ZM11 53V32a21 21 0 0 1 42 0v21Z" />
+        <circle cx="21.75" cy="42.25" r="9.5" fill="currentColor" />
+        <circle cx="42.25" cy="42.25" r="9.5" fill="#ebaa01" />
       </svg>
       Onder Ons
     </span>

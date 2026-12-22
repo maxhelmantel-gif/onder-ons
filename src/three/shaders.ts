@@ -80,7 +80,14 @@ void main(){
   else if (vKind < 2.5) { a = vec3(.12, .15, .30); gloss = .3; }
   else if (vKind < 3.5) a = vec3(.62, .63, .70) * (.92 + .12 * noise(uv * 3.));
   else if (vKind < 4.5) a = mix(vec3(.10, .20, .27), vec3(.20, .34, .34), noise(vPos.xy * 2.2 + vPos.z));
-  else a = vec3(.21, .26, .47);
+  else if (vKind < 5.5) a = vec3(.21, .26, .47);
+  else if (vKind < 6.5) {
+    // blauw golfplaat: ribbels vangen aan één kant licht, van ver wordt het egaal
+    float x = uv.x / .3, w = fwidth(x), near = 1. - smoothstep(.35, .9, w);
+    a = vec3(.17, .29, .47) * (1. + .30 * sin(x * 6.2832) * near) * (.88 + .24 * noise(uv * vec2(.6, .25)));
+    gloss = .22;
+  }
+  else { a = vec3(.42, .52, .74); gloss = .8; }
   vec3 dusk = normalize(vec3(-.75, .32, .58));
   float sun = max(dot(n, dusk), 0.);
   vec3 light = mix(vec3(.24, .27, .46), vec3(.50, .58, .95), n.y * .5 + .5) + vec3(.92, .60, .48) * sun * .82;

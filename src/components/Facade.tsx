@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { FESTUS_FLOOR, FLOORS, roomsInHall } from '../data/building'
+import { FLOORS, roomsInHall } from '../data/building'
 import { useText } from '../lib/hooks'
 
 const W = 520
@@ -15,6 +15,7 @@ const GROUND = DECK + 42
 const ROOF = TOP + 2 * FLOOR_H
 const MID = (LEFT + RIGHT) / 2
 const SHAFT = 38
+const ANNEX_H = 50
 
 const floorTop = (floor: number) => TOP + (FLOORS[0] - floor) * FLOOR_H
 const seed = (room: string) => [...room].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7)
@@ -91,19 +92,19 @@ export function Facade({ lit, fresh, myRoom, match, festusLit, floor, liftAt, on
         <path d={`M${LEFT} ${floorTop(3)}H${RIGHT}M${LEFT} ${floorTop(1)}H${RIGHT}`} stroke="var(--wall-line)" strokeWidth="1.2" opacity="0.55" />
 
         {/* plint met winkelruiten */}
-        <rect x={LEFT} y={DECK} width={RIGHT - LEFT + 104} height={GROUND - DECK} fill="var(--wall)" stroke="var(--wall-line)" strokeWidth="2" />
+        <rect x={LEFT} y={DECK} width={RIGHT - LEFT} height={GROUND - DECK} fill="var(--wall)" stroke="var(--wall-line)" strokeWidth="2" />
         {Array.from({ length: 9 }, (_, i) => (
           <rect key={i} x={LEFT + 12 + i * 41} y={DECK + 11} width="31" height={GROUND - DECK - 11} fill="var(--pane)" stroke="var(--pane-line)" strokeWidth="1.2" />
         ))}
-        <path d={`M${RIGHT + 34} ${GROUND}v-9h12v-9h12v-9h12v-9h34`} fill="none" stroke="var(--wall-line)" strokeWidth="1.6" />
 
-        {/* Festus: de lage uitbouw */}
-        <path d={`M${RIGHT} ${DECK - 60}h104v60H${RIGHT}Z`} fill="var(--wall)" stroke="var(--wall-line)" strokeWidth="2" strokeLinejoin="round" />
-        <path d={`M${RIGHT - 2} ${DECK - 62}h112`} stroke="var(--wall-line)" strokeWidth="4" strokeLinecap="round" />
-        <rect className="pane" x={RIGHT + 12} y={DECK - 48} width="80" height="34" rx="6" fill={festusLit ? 'var(--color-sun)' : 'var(--pane)'} stroke={festusLit && !night ? 'var(--color-navy)' : 'var(--pane-line)'} strokeWidth="1.4" />
+        {/* Festus: de lage aanbouw van golfplaat */}
+        <rect x={RIGHT} y={GROUND - ANNEX_H} width="104" height={ANNEX_H} fill="var(--wall)" stroke="var(--wall-line)" strokeWidth="2" />
+        <path d={Array.from({ length: 12 }, (_, i) => `M${RIGHT + 8 + i * 8} ${GROUND - ANNEX_H + 3}V${GROUND - 1}`).join('')} stroke="var(--wall-line)" strokeWidth="1" opacity="0.4" />
+        <path d={`M${RIGHT - 1} ${GROUND - ANNEX_H}h108`} stroke="var(--wall-line)" strokeWidth="4" strokeLinecap="round" />
+        <rect className="pane" x={RIGHT + 12} y={GROUND - 41} width="80" height="34" rx="3" fill={festusLit ? 'var(--color-sun)' : 'var(--pane)'} stroke={festusLit && !night ? 'var(--color-navy)' : 'var(--pane-line)'} strokeWidth="1.4" />
         <g stroke={festusLit ? 'var(--color-navy)' : 'var(--thing)'} strokeWidth="2" strokeLinecap="round" fill="none">
-          <path d={`M${RIGHT + 24} ${DECK - 24}h56M${RIGHT + 31} ${DECK - 24}v9M${RIGHT + 73} ${DECK - 24}v9`} />
-          <path d={`M${RIGHT + 38} ${DECK - 48}v7m-5 4a5 5 0 0 1 10 0ZM${RIGHT + 66} ${DECK - 48}v7m-5 4a5 5 0 0 1 10 0Z`} strokeWidth="1.5" />
+          <path d={`M${RIGHT + 24} ${GROUND - 17}h56M${RIGHT + 31} ${GROUND - 17}v9M${RIGHT + 73} ${GROUND - 17}v9`} />
+          <path d={`M${RIGHT + 38} ${GROUND - 41}v7m-5 4a5 5 0 0 1 10 0ZM${RIGHT + 66} ${GROUND - 41}v7m-5 4a5 5 0 0 1 10 0Z`} strokeWidth="1.5" />
         </g>
 
         {/* liftschacht */}
@@ -156,7 +157,7 @@ export function Facade({ lit, fresh, myRoom, match, festusLit, floor, liftAt, on
               type="button"
               onClick={onFestus}
               className="absolute flex items-start justify-center rounded-lg font-round text-small font-bold hover:bg-navy/5"
-              style={{ left: pct(RIGHT, W), width: pct(110, W), top: pct(floorTop(FESTUS_FLOOR) - 16, H), height: pct(FLOOR_H + 16, H) }}
+              style={{ left: pct(RIGHT, W), width: pct(110, W), top: pct(GROUND - ANNEX_H - 26, H), height: pct(ANNEX_H + 26, H) }}
             >
               Festus
             </button>

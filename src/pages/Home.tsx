@@ -28,7 +28,7 @@ export function Home() {
         <Building3D myRoom={me.room} onPick={(target) => (target === 'festus' ? go('/festus') : ui.openRoom(target))} className="absolute inset-0 md:rounded-3xl" />
         <div className="pointer-events-none relative p-5 md:p-8">
           <h1 className="text-title md:text-[2.5rem]">{t.home.lights(lights.length)}</h1>
-          <p className="mt-1 text-[#dfe6ff]">{t.home.lightsText}</p>
+          <p className="mt-1 max-w-[19rem] text-[#dfe6ff] md:max-w-none lg:max-w-[19rem]">{t.home.lightsText(lights.length, lights.length === 1 && !others.length)}</p>
         </div>
       </header>
 

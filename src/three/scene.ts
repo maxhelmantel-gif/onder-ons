@@ -13,7 +13,8 @@ import {
  * Een eigen model van de flat, in meters, op maat gemaakt naar hoe hij er vanaf
  * de straat uitziet: winkelplint, twee lagen baksteen, twee lagen in een bol
  * zinken dak met dakkapellen, een glazen middenstuk en ronde kopgevels.
- * De Festus als paviljoen op de plint is onze eigen vrijheid.
+ * Rechts de lage aanbouw van blauw golfplaat. Dat de Festus daarin zit is onze
+ * eigen vrijheid.
  */
 const BAY = 3.2
 const MID = 5
@@ -23,9 +24,11 @@ const EAVES = PLINTH + 2 * STOREY
 const TOP = EAVES + 6.4
 const HALF_D = 6.5
 const HALF_L = ROOMS_PER_HALL * BAY + MID / 2
-const PAVILION = 10
+/** De lage aanbouw rechts: lengte en hoogte. */
+const ANNEX = 13
+const ANNEX_H = 3.7
 
-const Kind = { brick: 0, zinc: 1, frame: 2, concrete: 3, leaf: 4, far: 5 } as const
+const Kind = { brick: 0, zinc: 1, frame: 2, concrete: 3, leaf: 4, far: 5, steel: 6, pane: 7 } as const
 type Glass = { x: number; y: number; z: number; w: number; h: number; kind: number; room?: RoomId | 'festus' }
 
 export interface SceneState {
@@ -116,16 +119,27 @@ function model() {
   }
   glass.push({ x: 0, y: 1.95, z: HALF_D + 0.03, w: MID - 0.7, h: 3, kind: 2 })
 
-  // de Festus, op de doorgetrokken plint
-  const px = HALF_L + PAVILION / 2 + 0.2
-  box(px, PLINTH / 2, 0.6, PAVILION, PLINTH, HALF_D * 2 - 1.2, Kind.brick)
-  box(px, PLINTH + 1.5, -0.2, PAVILION - 0.8, 3, HALF_D * 2 - 3.4, Kind.frame)
-  box(px + 0.1, PLINTH + 3.1, 0.1, PAVILION + 0.5, 0.26, HALF_D * 2 - 1.8, Kind.concrete)
-  box(px, PLINTH + 0.06, 0.6, PAVILION + 0.1, 0.12, HALF_D * 2 - 1.1, Kind.concrete)
-  glass.push({ x: px, y: PLINTH + 1.55, z: HALF_D - 1.86, w: PAVILION - 1.4, h: 2.6, kind: 3, room: 'festus' })
-  for (let i = 0; i <= 8; i++) box(px - PAVILION / 2 + 0.2 + i * 1.2, PLINTH + 0.6, HALF_D - 0.1, 0.05, 1, 0.05, Kind.frame)
-  box(px, PLINTH + 1.1, HALF_D - 0.1, PAVILION - 0.3, 0.06, 0.07, Kind.frame)
-  for (let i = 0; i < 9; i++) box(px + PAVILION / 2 + 0.25 + i * 0.36, (PLINTH - i * 0.46) / 2, 2.4, 0.36, PLINTH - i * 0.46, 2.4, Kind.concrete)
+  // rechter kopgevel: een strook trappenhuisramen onder een zinken kapje
+  const end = HALF_L + 0.25
+  box(end, 9.6, 0, 0.16, 12.6, 1.7, Kind.frame)
+  for (let i = 0; i < 8; i++) for (const z of [-0.38, 0.38]) box(end + 0.06, 5.1 + i * 1.42, z, 0.1, 1.26, 0.64, Kind.pane)
+  box(end - 0.3, TOP - 0.15, 0, 1.1, 1.3, 2.1, Kind.zinc)
+  box(HALF_L + 0.12, EAVES / 2, HALF_D + 0.14, 0.13, EAVES, 0.13, Kind.concrete)
+
+  // de lage aanbouw van blauw golfplaat, plat dak, met daarin de Festus
+  const px = HALF_L + 0.3 + ANNEX / 2
+  const front = HALF_D - 0.7
+  box(px, ANNEX_H / 2, front - 6, ANNEX, ANNEX_H, 12, Kind.steel)
+  box(px, ANNEX_H + 0.06, front - 6, ANNEX + 0.16, 0.2, 12.2, Kind.frame)
+  box(px, 0.16, front + 0.03, ANNEX, 0.32, 0.12, Kind.concrete)
+  const fx = px - 1.7
+  box(fx, 1.72, front + 0.02, 7, 2.95, 0.12, Kind.frame)
+  glass.push({ x: fx, y: 1.75, z: front + 0.1, w: 6.7, h: 2.65, kind: 3, room: 'festus' })
+  box(px + 4.3, 1.35, front + 0.03, 1.25, 2.4, 0.1, Kind.frame)
+  box(px + 4.3, 2.95, front + 0.16, 0.5, 0.12, 0.3, Kind.concrete)
+  // een bank voor het raam
+  box(fx, 0.5, front + 1.3, 3, 0.08, 0.45, Kind.concrete)
+  for (const x of [fx - 1.2, fx + 1.2]) box(x, 0.25, front + 1.3, 0.1, 0.5, 0.4, Kind.frame)
 
   // bomen, lantaarns en fietsen
   const rnd = (n: number) => { const s = Math.sin(n * 127.1) * 43758.5; return s - Math.floor(s) }

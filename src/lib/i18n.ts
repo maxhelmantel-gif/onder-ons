@@ -15,8 +15,8 @@ const nl = {
   switchLang: 'Switch to English',
 
   welcome: {
-    title: 'Wie is er in voor koffie?',
-    text: 'Onder Ons laat zien welke buren in De Delft nu openstaan voor gezelschap.',
+    title: 'Bij wie brandt er licht?',
+    text: 'Zie welke buren in De Delft nu zin hebben in gezelschap. Klop aan, of doe je eigen licht aan.',
     code: 'Uitnodigingscode',
     codeHint: 'Dit is een demo. Gebruik',
     fill: 'Vul in',
@@ -28,11 +28,11 @@ const nl = {
     other: 'Iemand anders aanmelden',
     replace: 'Je vorige profiel in deze browser verdwijnt dan.',
     roomTitle: (name: string) => `Hoi ${name}, waar woon je?`,
-    roomText: 'Tik je kamer aan. Buren zien je voornaam en kamer.',
+    roomText: 'Tik je kamer aan. Buren zien je voornaam en kamer, zodat ze weten waar ze kunnen aankloppen.',
     noRoom: 'Kies eerst je kamer op de plattegrond.',
     taken: 'Hier woont al iemand',
     isNew: 'Woon je hier net?',
-    isNewText: 'Dan krijg je een welkomstpakket en 30 dagen een confetti-ring.',
+    isNewText: 'Dan brengt een buur je een welkomstpakket en krijgt je portret 30 dagen confetti.',
     yes: 'Ja, ik ben nieuw',
     no: 'Nee, al langer',
     enter: 'Naar binnen',
@@ -45,12 +45,13 @@ const nl = {
   home: {
     lights: (n: number) =>
       n === 0 ? 'Het is even rustig in huis' : n === 1 ? 'Er brandt één licht' : `Er branden ${nlNumbers[n] ?? n} lichten`,
-    lightsText: 'Licht aan betekent: open voor gezelschap.',
+    lightsText: (n: number, onlyMe: boolean): string =>
+      n === 0 ? 'Iemand moet de eerste zijn. Jij misschien?' : onlyMe ? 'Dat is het jouwe. Buren kunnen nu aankloppen.' : n === 1 ? 'Daar zit een buur met zin in gezelschap. Tik het raam aan.' : 'Elk geel raam is een buur met zin in gezelschap. Tik er een aan.',
     who: 'Licht aan',
-    nobody: 'Nog nergens licht. Doe jij het eerste aan?',
+    nobody: 'Bij de buren is het nog donker.',
     justMoved: 'Nieuw in huis',
-    invites: 'Wie doet er mee?',
-    noInvites: 'Er staat nu niets open. Vraag gerust iets, hoe klein ook.',
+    invites: 'Schuif aan',
+    noInvites: 'Nog geen plannen in huis. Een kop thee is al reden genoeg.',
     ask: 'Nodig iemand uit',
     tagsPrompt: 'Waar mogen buren je voor vragen?',
     tagsAction: 'Kies een paar dingen',
@@ -58,7 +59,7 @@ const nl = {
 
   light: {
     off: 'Zet je licht aan',
-    offText: 'Eén tik. Na twee uur gaat het vanzelf uit.',
+    offText: 'Waar heb je zin in? Na twee uur gaat het uit.',
     on: 'Je licht is aan',
     more: 'Nog een uur',
     turnOff: 'Licht uit',
@@ -134,7 +135,7 @@ const nl = {
   },
 
   building: {
-    title: 'Het gebouw',
+    title: 'Wie woont waar?',
     floor: (n: number) => `Verdieping ${n}`,
     floorShort: 'Verdieping',
     lightsOn: (n: number) => (n === 0 ? 'Geen licht aan' : n === 1 ? '1 licht aan' : `${n} lichten aan`),
@@ -154,10 +155,10 @@ const nl = {
     hallCleared: 'De gangnaam is weg.',
     you: 'Jij',
     room: (room: RoomId) => `Kamer ${room}`,
-    noProfile: 'Van deze kamer weten we nog niets',
-    noProfileText: 'Woont hier iemand die je kent? Vertel eens over Onder Ons.',
+    noProfile: 'Deze deur is nog dicht',
+    noProfileText: 'Hier doet nog niemand mee. Ken je de bewoner? Vertel eens over Onder Ons.',
     pick: 'Tik een kamer aan',
-    pickText: 'Dan zie je wie er woont.',
+    pickText: 'Misschien woont je nieuwe eetmaatje twee deuren verder.',
     legendLight: 'Licht aan',
     legendNew: 'Nieuw',
     legendYou: 'Jouw kamer',
@@ -187,11 +188,11 @@ const nl = {
     leave: 'Ik ben weg',
     scene: 'Tekening van de Festus',
     planned: 'Gepland',
-    nothingPlanned: 'De agenda is nog vrij.',
+    nothingPlanned: 'Nog niets gepland. De tafel wacht op jouw idee.',
     guests: (n: number) => (n === 1 ? '1 persoon' : `${n} personen`),
     by: (name: string) => `van ${name}`,
     request: 'Vraag de Festus aan',
-    requestText: 'Voor een verjaardag, een etentje of een filmavond.',
+    requestText: 'Jarig, een lange tafel of filmavond? Reserveer de ruimte voor je plan.',
     yours: 'Jouw aanvragen',
     noRequests: 'Je hebt nog niets aangevraagd.',
     statusText: {
@@ -272,7 +273,7 @@ const nl = {
 
   admin: {
     title: 'Beheer',
-    text: 'Voor de ambassadeurs van dit kwartaal.',
+    text: 'Heet nieuwe buren welkom en verdeel de avonden in de Festus.',
     signups: 'Nieuwe bewoners',
     pack: 'Welkomstpakket',
     toDeliver: 'Nog te bezorgen',
@@ -326,8 +327,8 @@ const en: Dict = {
   switchLang: 'Schakel naar Nederlands',
 
   welcome: {
-    title: 'Who’s up for coffee?',
-    text: 'Onder Ons shows which neighbours in De Delft are open to company right now.',
+    title: 'Whose light is on?',
+    text: 'See which neighbours in De Delft would like some company now. Knock, or turn on your own light.',
     code: 'Invitation code',
     codeHint: 'This is a demo. Use',
     fill: 'Fill in',
@@ -339,11 +340,11 @@ const en: Dict = {
     other: 'Sign up someone else',
     replace: 'Your earlier profile in this browser will be removed.',
     roomTitle: (name) => `Hi ${name}, where do you live?`,
-    roomText: 'Tap your room. Neighbours see your first name and room.',
+    roomText: 'Tap your room. Neighbours see your first name and room, so they know where to knock.',
     noRoom: 'Choose your room on the floor plan first.',
     taken: 'Someone already lives here',
     isNew: 'Did you just move in?',
-    isNewText: 'You’ll get a welcome package and a confetti ring for 30 days.',
+    isNewText: 'A neighbour will bring you a welcome package, and your portrait gets confetti for 30 days.',
     yes: 'Yes, I’m new',
     no: 'No, I’ve been here a while',
     enter: 'Come on in',
@@ -355,12 +356,13 @@ const en: Dict = {
 
   home: {
     lights: (n) => (n === 0 ? 'It’s quiet in the building' : n === 1 ? 'One light is on' : `${(enNumbers[n] ?? String(n)).replace(/^./, (c) => c.toUpperCase())} lights are on`),
-    lightsText: 'Light on means: open to company.',
+    lightsText: (n, onlyMe) =>
+      n === 0 ? 'Someone has to go first. You, maybe?' : onlyMe ? 'It’s yours. Neighbours can knock now.' : n === 1 ? 'There’s a neighbour who’d like some company. Tap the window.' : 'Every yellow window is a neighbour who’d like some company. Tap one.',
     who: 'Light on',
-    nobody: 'No lights yet. Will yours be the first?',
+    nobody: 'It’s still dark at the neighbours’.',
     justMoved: 'New here',
-    invites: 'Who’s joining?',
-    noInvites: 'Nothing open right now. Go ahead and ask, however small.',
+    invites: 'Pull up a chair',
+    noInvites: 'No plans in the building yet. A cup of tea is reason enough.',
     ask: 'Invite someone',
     tagsPrompt: 'What can neighbours ask you for?',
     tagsAction: 'Choose a few things',
@@ -368,7 +370,7 @@ const en: Dict = {
 
   light: {
     off: 'Turn your light on',
-    offText: 'One tap. It turns itself off after two hours.',
+    offText: 'What do you feel like? It turns off after two hours.',
     on: 'Your light is on',
     more: 'One more hour',
     turnOff: 'Light off',
@@ -444,7 +446,7 @@ const en: Dict = {
   },
 
   building: {
-    title: 'The building',
+    title: 'Who lives where?',
     floor: (n) => `Floor ${n}`,
     floorShort: 'Floor',
     lightsOn: (n) => (n === 0 ? 'No lights on' : n === 1 ? '1 light on' : `${n} lights on`),
@@ -464,10 +466,10 @@ const en: Dict = {
     hallCleared: 'The hallway name is gone.',
     you: 'You',
     room: (room) => `Room ${room}`,
-    noProfile: 'We don’t know this room yet',
-    noProfileText: 'Know who lives here? Tell them about Onder Ons.',
+    noProfile: 'This door is still closed',
+    noProfileText: 'No one here has joined yet. Know who lives here? Tell them about Onder Ons.',
     pick: 'Tap a room',
-    pickText: 'You’ll see who lives there.',
+    pickText: 'Your next dinner companion might live two doors down.',
     legendLight: 'Light on',
     legendNew: 'New',
     legendYou: 'Your room',
@@ -497,11 +499,11 @@ const en: Dict = {
     leave: 'I’ve left',
     scene: 'Drawing of the Festus',
     planned: 'Coming up',
-    nothingPlanned: 'The calendar is still open.',
+    nothingPlanned: 'Nothing planned yet. The table is waiting for your idea.',
     guests: (n) => (n === 1 ? '1 person' : `${n} people`),
     by: (name) => `by ${name}`,
     request: 'Request the Festus',
-    requestText: 'For a birthday, a dinner or a film night.',
+    requestText: 'Birthday, long table or film night? Book the room for your plan.',
     yours: 'Your requests',
     noRequests: 'You haven’t requested anything yet.',
     statusText: {
@@ -582,7 +584,7 @@ const en: Dict = {
 
   admin: {
     title: 'Admin',
-    text: 'For this quarter’s ambassadors.',
+    text: 'Welcome new neighbours and share out evenings in the Festus.',
     signups: 'New residents',
     pack: 'Welcome package',
     toDeliver: 'To be delivered',
