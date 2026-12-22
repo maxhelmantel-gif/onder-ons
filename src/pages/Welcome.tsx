@@ -1,9 +1,9 @@
 import { ArrowLeft } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Building3D } from '../components/Building3D'
-import { RoomPicker } from '../components/RoomPicker'
-import { Button, Choice, Field, FormError, LangSwitch, Wordmark } from '../components/ui'
-import type { RoomId } from '../data/building'
+import { RoomField } from '../components/RoomField'
+import { Button, Choice, Field, LangSwitch, Wordmark } from '../components/ui'
+import { parseRoom } from '../data/building'
 import { DEMO_CODE } from '../data/localStore'
 import { store } from '../data/store'
 import { go, useData, useText } from '../lib/hooks'
@@ -85,13 +85,14 @@ function Night({ children }: { children: ReactNode }) {
 
 function RoomStep({ name, code, onBack, onNewcomer }: { name: string; code: string; onBack: () => void; onNewcomer: () => void }) {
   const { t } = useText()
-  const [room, setRoom] = useState<RoomId | null>(null)
+  const [room, setRoom] = useState('')
   const [fresh, setFresh] = useState<'yes' | 'no'>('no')
   const [error, setError] = useState(false)
 
   async function enter() {
-    if (!room) return setError(true)
-    await store.signUp({ code, name, room, isNew: fresh === 'yes' })
+    const number = parseRoom(room)
+    if (!number) return setError(true)
+    await store.signUp({ code, name, room: number, isNew: fresh === 'yes' })
     if (fresh === 'yes') onNewcomer()
     go('/')
     window.scrollTo(0, 0)
@@ -106,14 +107,14 @@ function RoomStep({ name, code, onBack, onNewcomer }: { name: string; code: stri
       <main className="mt-5 md:mt-10">
         <h1 className="text-title">{t.welcome.roomTitle(name)}</h1>
         <p className="mt-2 mb-6 text-soft">{t.welcome.roomText}</p>
-        <RoomPicker value={room} onChange={(r) => { setRoom(r); setError(false) }} />
-        <p className="mt-3 min-h-7 text-lead" aria-live="polite">{room && <strong className="font-semibold">{t.building.room(room)}</strong>}</p>
+        <form noValidate onSubmit={(e) => { e.preventDefault(); void enter() }}>
+        <RoomField value={room} error={error} onChange={(r) => { setRoom(r); setError(false) }} />
         <div className="mt-5">
           <Choice label={t.welcome.isNew} value={fresh} onChange={setFresh} options={[{ value: 'yes', label: t.welcome.yes }, { value: 'no', label: t.welcome.no }]} />
           <p className="mt-2 text-[0.9375rem] text-soft">{t.welcome.isNewText}</p>
         </div>
-        {error && <FormError>{t.welcome.noRoom}</FormError>}
-        <Button className="mt-7 min-h-13 w-full md:w-auto md:px-10" onClick={() => void enter()}>{t.welcome.enter}</Button>
+        <Button className="mt-7 min-h-13 w-full md:w-auto md:px-10" type="submit">{t.welcome.enter}</Button>
+        </form>
       </main>
     </div>
   )

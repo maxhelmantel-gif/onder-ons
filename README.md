@@ -2,7 +2,7 @@
 
 Buurtplatform voor bewoners van studentenflat De Delft. Je zet je licht aan, en buren zien dat je openstaat voor koffie, eten of een praatje. Dit is een prototype: een statische site zonder server.
 
-**Alle bewoners, kamers en berichten zijn verzonnen.** Wat je zelf invult blijft in je eigen browser. Een bewonersinitiatief, geen officieel kanaal van de verhuurder.
+**Alle bewoners en berichten zijn verzonnen.** De kamernummers (101 tot en met 430) volgen de echte nummering, wie er woont niet. Wat je zelf invult blijft in je eigen browser. Een bewonersinitiatief, geen officieel kanaal van de verhuurder.
 
 Democode: `DELFT2024`
 

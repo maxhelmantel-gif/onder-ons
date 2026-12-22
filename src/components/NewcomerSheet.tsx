@@ -41,7 +41,7 @@ export function NewcomerSheet({ onClose }: { onClose: () => void }) {
       <div className="text-center">
         <div className="relative mx-auto w-fit pt-2"><Confetti /><Avatar resident={me} className="size-28" /></div>
         <p className="mt-7 font-round text-title font-bold text-balance" aria-hidden="true">{t.welcome.hello(me.name)}</p>
-        <p className="mx-auto mt-3 flex max-w-sm items-start justify-center gap-2.5 text-left"><Package size={22} strokeWidth={1.75} className="mt-0.5 shrink-0" aria-hidden="true" />{/* woordverbinder: het kamernummer breekt niet af */}<span>{t.welcome.pack(me.room.replace('-', '-\u2060'))}</span></p>
+        <p className="mx-auto mt-3 flex max-w-sm items-start justify-center gap-2.5 text-left"><Package size={22} strokeWidth={1.75} className="mt-0.5 shrink-0" aria-hidden="true" /><span>{t.welcome.pack(me.room)}</span></p>
       </div>
       <h3 className="mt-8 mb-3 text-lead">{t.welcome.openFor}</h3>
       <TagPicker label={t.welcome.openFor} value={me.tags} onChange={(tags) => void store.updateProfile({ tags })} />

@@ -16,6 +16,8 @@ const ROOF = TOP + 2 * FLOOR_H
 const MID = (LEFT + RIGHT) / 2
 const SHAFT = 38
 const ANNEX_H = 50
+const PITCH = 10.7
+const PANE = 'M0 21V2a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v19Z'
 
 const floorTop = (floor: number) => TOP + (FLOORS[0] - floor) * FLOOR_H
 const seed = (room: string) => [...room].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7)
@@ -51,30 +53,26 @@ export function Facade({ lit, fresh, myRoom, match, festusLit, floor, liftAt, on
     const mine = room === myRoom
     return (
       <g key={room} transform={`translate(${x} ${y})`} opacity={match && !hit ? 0.3 : 1}>
-        {Number(room[0]) > 2 && <rect x="-3.5" y="-5" width="26" height="43" rx="3" fill="var(--wall)" stroke="var(--wall-line)" strokeWidth="1.2" />}
-        <path className="pane" d="M0 36V3a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v33Z" fill={hit && !on ? 'var(--color-navy)' : 'var(--pane)'} stroke="var(--pane-line)" strokeWidth="1.2" />
+        {Number(room[0]) > 2 && <rect x="-1.4" y="-4" width="10.8" height="27" rx="2" fill="var(--wall)" stroke="var(--wall-line)" strokeWidth="0.9" />}
+        <path className="pane" d={PANE} fill={hit && !on ? 'var(--color-navy)' : 'var(--pane)'} stroke="var(--pane-line)" strokeWidth="0.9" />
         {on && (
           <path
             className="light-on"
             style={stagger ? { animationDelay: `${300 + order.indexOf(room) * 170}ms` } : undefined}
-            d="M0 36V3a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v33Z"
+            d={PANE}
             fill="var(--color-sun)"
             stroke={night ? 'var(--color-sun)' : 'var(--color-navy)'}
-            strokeWidth="1.4"
+            strokeWidth="1.2"
           />
         )}
-        {s % 5 === 0 && <path d="M6 36v-5h7v5ZM9.5 31c-5-2-5-7-4-9 3 1 4 4 4 9 0-5 1-9 4-10 1 3 0 8-4 10Z" fill={on ? 'var(--color-navy)' : 'var(--thing)'} />}
-        {s % 5 === 2 && <path d="M1 3q0-2 2-2h5C8 14 5 22 1 25Z" fill={on ? '#fff3cf' : 'var(--thing)'} opacity="0.7" />}
-        {s % 11 === 3 && <path d="M7 36c-1-6 1-8 2-9l-.5-4 2.5 2h1.5l2.5-2-.3 4.5c1 2 .8 6 .3 8.5Z" fill={on ? 'var(--color-navy)' : 'var(--thing)'} />}
-        <path d="M-2 36.5h23" stroke="var(--wall-line)" strokeWidth="1.6" strokeLinecap="round" />
-        {mine && <path d="M-5 39V0a5 5 0 0 1 5-5h19a5 5 0 0 1 5 5v39" fill="none" stroke={night ? '#fff' : 'var(--color-navy)'} strokeWidth="2.4" strokeLinecap="round" />}
+        {s % 5 === 2 && <path d="M.6 2q0-1.400 1.400-1.400h2C4 8 3 12 .6 14Z" fill={on ? '#fff3cf' : 'var(--thing)'} opacity="0.7" />}
+        {s % 5 === 0 && <path d="M2 21v-4h4v4ZM4 17c-3-2-3-5-2-7 2 1 2 3 2 7 0-4 1-6 2.500-7 1 3 0 5-2.500 7Z" fill={on ? 'var(--color-navy)' : 'var(--thing)'} />}
+        {mine && <rect x="-3.4" y="-5" width="14.8" height="29.5" rx="3" fill="none" stroke={night ? '#fff' : 'var(--color-navy)'} strokeWidth="2.4" />}
         {fresh?.has(room) && (
           <g>
-            <rect x="-5" y="-4" width="4" height="4" rx="1" fill="#e5988a" transform="rotate(20)" />
-            <rect x="8" y="-8" width="3.5" height="5" rx="1" fill="var(--color-sun)" transform="rotate(-12 8 -8)" />
-            <rect x="19" y="-5" width="4" height="4" rx="2" fill="#7fb08b" />
-            <rect x="22" y="6" width="3" height="5" rx="1" fill="#7f9fd8" transform="rotate(25 22 6)" />
-            <rect x="-6" y="7" width="3" height="5" rx="1" fill="#7f9fd8" transform="rotate(-20 -6 7)" />
+            <rect x="-3" y="-7" width="3" height="3" rx="0.8" fill="#e5988a" transform="rotate(20)" />
+            <rect x="3" y="-9" width="2.600" height="4" rx="0.8" fill="var(--color-sun)" />
+            <rect x="8" y="-7" width="3" height="3" rx="1.500" fill="#7fb08b" />
           </g>
         )}
       </g>
@@ -119,11 +117,11 @@ export function Facade({ lit, fresh, myRoom, match, festusLit, floor, liftAt, on
         </g>
 
         {FLOORS.map((f) => {
-          const y = floorTop(f) + 17
+          const y = floorTop(f) + 26
           return (
             <g key={f}>
-              {[...roomsInHall(f, 'L')].reverse().map((r, i) => pane(r, LEFT + 13 + i * 26.4, y))}
-              {roomsInHall(f, 'R').map((r, i) => pane(r, MID + SHAFT / 2 + 10 + i * 26.4, y))}
+              {roomsInHall(f, 'L').map((r, i) => pane(r, LEFT + 5 + i * PITCH, y))}
+              {roomsInHall(f, 'R').map((r, i) => pane(r, MID + SHAFT / 2 + 9 + i * PITCH, y))}
             </g>
           )
         })}

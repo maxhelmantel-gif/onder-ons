@@ -1,5 +1,5 @@
-import { ALL_ROOMS, hallOf } from './building'
-import { DATA_VERSION, demoData, refreshDemo } from './demo'
+import { hallOf, isRoom } from './building'
+import { DATA_VERSION, demoData, makeRoom, refreshDemo } from './demo'
 import { HOUR, MINUTE, clash, dropExpired } from './rules'
 import type { OnderOnsStore } from './store'
 import type { Data, Resident } from './types'
@@ -44,8 +44,6 @@ export function createLocalStore(storage: Storage, clock: () => number = Date.no
     if (!data.meId) throw new Error('Niet aangemeld')
     return data.meId
   }
-  const isFree = (room: string) =>
-    ALL_ROOMS.includes(room) && !data.residents.some((r) => r.room === room && r.id !== data.meId)
 
   return {
     getSnapshot: () => data,
@@ -62,7 +60,7 @@ export function createLocalStore(storage: Storage, clock: () => number = Date.no
       // Wie zich opnieuw aanmeldt, vervangt het vorige profiel in deze browser.
       const old = data.meId
       const others = data.residents.filter((r) => r.id !== old)
-      if (!ALL_ROOMS.includes(room) || others.some((r) => r.room === room)) throw new Error('Kamer niet vrij')
+      if (!isRoom(room)) throw new Error('Onbekende kamer')
       const now = clock()
       const resident: Resident = {
         id: id(),
@@ -79,7 +77,7 @@ export function createLocalStore(storage: Storage, clock: () => number = Date.no
         ...data,
         meId: resident.id,
         signedIn: true,
-        residents: [resident, ...others],
+        residents: makeRoom([resident, ...others]),
         statuses,
         invites: data.invites.filter((i) => i.residentId !== old),
         requests: data.requests.filter((r) => r.residentId !== old),
@@ -99,8 +97,8 @@ export function createLocalStore(storage: Storage, clock: () => number = Date.no
     },
     async updateProfile(patch) {
       const mine = me()
-      if (patch.room && !isFree(patch.room)) throw new Error('Kamer niet vrij')
-      commit({ ...data, residents: data.residents.map((r) => (r.id === mine ? { ...r, ...patch } : r)) })
+      if (patch.room && !isRoom(patch.room)) throw new Error('Onbekende kamer')
+      commit({ ...data, residents: makeRoom(data.residents.map((r) => (r.id === mine ? { ...r, ...patch } : r))) })
     },
     async updateSettings(patch) {
       commit({ ...data, settings: { ...data.settings, ...patch } })

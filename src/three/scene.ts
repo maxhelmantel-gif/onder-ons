@@ -4,7 +4,7 @@ import {
   Shape, SphereGeometry, TorusGeometry, Vector2, Vector3, Vector4, WebGLRenderer,
 } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { FLOORS, ROOMS_PER_HALL, roomId, type RoomId } from '../data/building'
+import { FLOORS, ROOMS_PER_HALL, SIDES, roomsInHall, type RoomId } from '../data/building'
 import {
   MAX_SPILL, glassFrag, glassVert, groundFrag, groundVert, haloFrag, haloVert, skyFrag, skyVert, solidFrag, solidVert,
 } from './shaders'
@@ -16,7 +16,7 @@ import {
  * Rechts de lage aanbouw van blauw golfplaat. Dat de Festus daarin zit is onze
  * eigen vrijheid.
  */
-const BAY = 3.2
+const BAY = 1.62
 const MID = 5
 const PLINTH = 4.2
 const STOREY = 3
@@ -25,7 +25,7 @@ const TOP = EAVES + 6.4
 const HALF_D = 6.5
 const HALF_L = ROOMS_PER_HALL * BAY + MID / 2
 /** De lage aanbouw rechts: lengte en hoogte. */
-const ANNEX = 13
+const ANNEX = 11
 const ANNEX_H = 3.7
 
 const Kind = { brick: 0, zinc: 1, frame: 2, concrete: 3, leaf: 4, far: 5, steel: 6, pane: 7 } as const
@@ -79,24 +79,24 @@ function model() {
   box(0, EAVES + 0.02, HALF_D + 0.08, HALF_L * 2, 0.16, 0.3, Kind.concrete)
   box(0, PLINTH - 0.1, HALF_D + 0.05, HALF_L * 2, 0.14, 0.22, Kind.concrete)
 
-  const bayX = (side: 'L' | 'R', n: number) => (side === 'L' ? -1 : 1) * (MID / 2 + (n - 0.5) * BAY)
+  /** Raam i van links, gezien vanaf de straat. */
+  const bayX = (side: 'L' | 'R', i: number) => (side === 'L' ? -HALF_L : MID / 2) + (i + 0.5) * BAY
   for (const floor of FLOORS) {
     const y = PLINTH + (floor - 0.5) * STOREY
-    for (const side of ['L', 'R'] as const) {
-      for (let n = 1; n <= ROOMS_PER_HALL; n++) {
-        const x = bayX(side, n)
-        const room = roomId(floor, side, n)
+    for (const side of SIDES) {
+      for (const [i, room] of roomsInHall(floor, side).entries()) {
+        const x = bayX(side, i)
         if (floor <= 2) {
-          box(x, y, HALF_D + 0.01, BAY - 0.02, 1.62, 0.06, Kind.frame)
+          box(x, y, HALF_D + 0.01, BAY, 1.62, 0.06, Kind.frame)
           box(x, y - 0.86, HALF_D + 0.1, BAY, 0.09, 0.26, Kind.concrete)
-          glass.push({ x, y, z: HALF_D + 0.06, w: 2.35, h: 1.5, kind: 0, room })
+          glass.push({ x, y, z: HALF_D + 0.06, w: 1.38, h: 1.5, kind: 0, room })
         } else {
           // dakkapel: een doos die uit het bolle dak steekt
           const front = floor === 3 ? HALF_D + 0.95 : roofZ(y - 0.7) + 1.15
           const back = roofZ(y + 1.2) - 0.8
-          box(x, y, (front + back) / 2, 1.95, 2.2, front - back, Kind.frame)
-          box(x, y + 1.13, (front + back) / 2 + 0.06, 2.12, 0.1, front - back + 0.12, Kind.zinc)
-          glass.push({ x, y: y + 0.05, z: front + 0.02, w: 1.45, h: 1.75, kind: 0, room })
+          box(x, y, (front + back) / 2, 1.24, 2.2, front - back, Kind.frame)
+          box(x, y + 1.13, (front + back) / 2 + 0.06, 1.34, 0.1, front - back + 0.12, Kind.zinc)
+          glass.push({ x, y: y + 0.05, z: front + 0.02, w: 0.96, h: 1.75, kind: 0, room })
         }
       }
     }
@@ -110,10 +110,11 @@ function model() {
   for (const x of [-MID / 2 - 0.05, MID / 2 + 0.05]) box(x, EAVES / 2, HALF_D + 0.12, 0.13, EAVES, 0.13, Kind.concrete)
 
   // plint
-  for (let i = 0; i < 12; i++) {
-    const x = bayX(i < 6 ? 'L' : 'R', (i % 6) + 1)
-    if (i === 3) {
-      box(x, 3.25, HALF_D + 0.7, BAY - 0.2, 0.22, 1.5, Kind.zinc)
+  const shop = (ROOMS_PER_HALL * BAY) / 7
+  for (let i = 0; i < 14; i++) {
+    const x = (i < 7 ? -HALF_L : MID / 2 - 7 * shop) + (i + 0.5) * shop
+    if (i === 4) {
+      box(x, 3.25, HALF_D + 0.7, shop - 0.2, 0.22, 1.5, Kind.zinc)
       glass.push({ x, y: 1.6, z: HALF_D + 0.03, w: 2.7, h: 3.1, kind: 2 })
     } else glass.push({ x, y: 1.95, z: HALF_D + 0.03, w: 2.7, h: 2.7, kind: 2 })
   }
@@ -132,11 +133,11 @@ function model() {
   box(px, ANNEX_H / 2, front - 6, ANNEX, ANNEX_H, 12, Kind.steel)
   box(px, ANNEX_H + 0.06, front - 6, ANNEX + 0.16, 0.2, 12.2, Kind.frame)
   box(px, 0.16, front + 0.03, ANNEX, 0.32, 0.12, Kind.concrete)
-  const fx = px - 1.7
+  const fx = px - 1.4
   box(fx, 1.72, front + 0.02, 7, 2.95, 0.12, Kind.frame)
   glass.push({ x: fx, y: 1.75, z: front + 0.1, w: 6.7, h: 2.65, kind: 3, room: 'festus' })
-  box(px + 4.3, 1.35, front + 0.03, 1.25, 2.4, 0.1, Kind.frame)
-  box(px + 4.3, 2.95, front + 0.16, 0.5, 0.12, 0.3, Kind.concrete)
+  box(px + 3.7, 1.35, front + 0.03, 1.25, 2.4, 0.1, Kind.frame)
+  box(px + 3.7, 2.95, front + 0.16, 0.5, 0.12, 0.3, Kind.concrete)
   // een bank voor het raam
   box(fx, 0.5, front + 1.3, 3, 0.08, 0.45, Kind.concrete)
   for (const x of [fx - 1.2, fx + 1.2]) box(x, 0.25, front + 1.3, 0.1, 0.5, 0.4, Kind.frame)
@@ -150,7 +151,7 @@ function model() {
       add(new IcosahedronGeometry(r, 2).translate(x + (rnd(seed + i * 3) - 0.5) * 2.4 * size, (4.1 + rnd(seed + i * 5) * 2.2) * size, z + (rnd(seed + i * 7) - 0.5) * 2.2 * size), Kind.leaf)
     }
   }
-  tree(-27, 9, 1.25, 1); tree(-31, -2, 1.7, 2); tree(38, 5, 1.35, 3); tree(41, -7, 1.9, 4); tree(-36, 11, 1.1, 5); tree(-25, -10, 1.8, 6)
+  tree(-32, 9, 1.25, 1); tree(-36, -2, 1.7, 2); tree(42, 5, 1.35, 3); tree(45, -7, 1.9, 4); tree(-41, 11, 1.1, 5); tree(-30, -12, 1.8, 6)
   for (const x of [-14.5, 13]) {
     box(x, 2.6, 15.5, 0.1, 5.2, 0.1, Kind.frame)
     box(x, 5.2, 15.1, 0.22, 0.1, 1, Kind.frame)
@@ -280,10 +281,10 @@ export function createBuilding(canvas: HTMLCanvasElement, options: SceneOptions)
     // in een brede kop schuift het gebouw naar rechts, zodat de titel links lucht heeft
     const wide = Math.min(1, Math.max(0, (camera.aspect - 1.7) / 0.7))
     const mid = Math.min(1, Math.max(0, (camera.aspect - 1.35) / 0.2))
-    const byWidth = 31 / (half * camera.aspect)
+    const byWidth = 35 / (half * camera.aspect)
     const byHeight = (12.6 + mid * 1.6 + wide * 0.6) / half
     const distance = Math.max(byWidth, byHeight) * (1 + dolly * 0.35) + 6
-    const cx = 4.2 - wide * 15
+    const cx = 5 - wide * 15
     const height = 5.2 + distance * 0.035 + dolly * 8
     camera.position.set(cx + Math.sin(azimuth) * distance, height, Math.cos(azimuth) * distance)
     camera.lookAt(look.set(cx, 7.9 + mid * 1.9, 0))

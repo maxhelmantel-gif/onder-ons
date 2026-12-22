@@ -1,29 +1,30 @@
-/** Verzonnen demobewoners. Geen enkele naam, kamer of tekst hoort bij een echte bewoner. */
+/** Verzonnen demobewoners. Geen enkele naam of tekst hoort bij een echte bewoner. */
+import { hallOf, ALL_ROOMS } from './building'
 import { DAY, HOUR, MINUTE, isoDate } from './rules'
 import type { Data, FestusRequest, Invite, Resident, Settings, Status, StatusKind, Tag, Text } from './types'
 
-export const DATA_VERSION = 1
+export const DATA_VERSION = 2
 
 type Row = [id: string, name: string, room: string, look: [number, number, number, number, boolean?], tags: Tag[], help: Text]
 
 const rows: Row[] = [
-  ['d-noor', 'Noor', '2L-01', [1, 2, 1, 0], ['koffie', 'wandelen', 'creatief'], { nl: 'planten water geven', en: 'watering plants' }],
-  ['d-sam', 'Sam', '2R-02', [3, 3, 0, 1], ['eten', 'bier', 'sporten'], { nl: 'fiets plakken', en: 'fixing a flat tyre' }],
-  ['d-mei', 'Mei', '3R-01', [0, 6, 0, 3], ['eten', 'wandelen'], { nl: 'Chinees oefenen', en: 'practising Chinese' }],
-  ['d-yara', 'Yara', '3L-04', [2, 5, 0, 4], ['koffie', 'studeren', 'eten'], { nl: 'wiskunde', en: 'maths' }],
-  ['d-tijn', 'Tijn', '4L-02', [0, 0, 2, 2], ['bier', 'sporten'], { nl: 'zware dozen tillen', en: 'lifting heavy boxes' }],
-  ['d-ines', 'Inês', '1R-03', [2, 1, 1, 1], ['creatief', 'koffie', 'wandelen'], { nl: 'kleding repareren', en: 'mending clothes' }],
-  ['d-bram', 'Bram', '1L-02', [1, 7, 3, 0], ['bier', 'eten', 'koffie'], { nl: 'gereedschap uitlenen', en: 'lending tools' }],
-  ['d-kofi', 'Kofi', '4R-05', [4, 0, 0, 3], ['sporten', 'studeren', 'eten'], { nl: 'laptop aan de praat krijgen', en: 'getting laptops to work' }],
-  ['d-lotte', 'Lotte', '2L-04', [0, 2, 2, 4, true], ['studeren', 'koffie'], { nl: 'teksten nalezen', en: 'proofreading' }],
-  ['d-arjun', 'Arjun', '3R-04', [3, 7, 0, 2, true], ['eten', 'studeren', 'bier'], { nl: 'koken voor veel mensen', en: 'cooking for a crowd' }],
-  ['d-fenna', 'Fenna', '4R-02', [1, 6, 3, 1], ['creatief', 'sporten'], { nl: 'haren knippen', en: 'cutting hair' }],
-  ['d-luca', 'Luca', '1L-05', [1, 4, 1, 3], ['bier', 'koffie', 'eten'], { nl: 'pizzadeeg', en: 'pizza dough' }],
-  ['d-zoe', 'Zoë', '3L-01', [4, 3, 0, 0], ['wandelen', 'creatief', 'koffie'], { nl: 'foto’s maken', en: 'taking photos' }],
-  ['d-emre', 'Emre', '2R-05', [2, 0, 0, 4], ['sporten', 'wandelen'], { nl: 'verhuizen', en: 'moving house' }],
-  ['d-hanna', 'Hanna', '4L-05', [0, 1, 3, 2], ['eten', 'studeren'], { nl: 'Duits oefenen', en: 'practising German' }],
-  ['d-omar', 'Omar', '1R-06', [3, 4, 0, 1], ['koffie', 'bier'], { nl: 'pakketjes aannemen', en: 'taking in parcels' }],
-  ['d-sofie', 'Sofie', '3R-06', [1, 2, 3, 3], ['wandelen', 'studeren'], { nl: 'een naaimachine lenen', en: 'borrowing a sewing machine' }],
+  ['d-noor', 'Noor', '212', [1, 2, 1, 0], ['koffie', 'wandelen', 'creatief'], { nl: 'planten water geven', en: 'watering plants' }],
+  ['d-sam', 'Sam', '217', [3, 3, 0, 1], ['eten', 'bier', 'sporten'], { nl: 'fiets plakken', en: 'fixing a flat tyre' }],
+  ['d-mei', 'Mei', '318', [0, 6, 0, 3], ['eten', 'wandelen'], { nl: 'Chinees oefenen', en: 'practising Chinese' }],
+  ['d-yara', 'Yara', '308', [2, 5, 0, 4], ['koffie', 'studeren', 'eten'], { nl: 'wiskunde', en: 'maths' }],
+  ['d-tijn', 'Tijn', '413', [0, 0, 2, 2], ['bier', 'sporten'], { nl: 'zware dozen tillen', en: 'lifting heavy boxes' }],
+  ['d-ines', 'Inês', '121', [2, 1, 1, 1], ['creatief', 'koffie', 'wandelen'], { nl: 'kleding repareren', en: 'mending clothes' }],
+  ['d-bram', 'Bram', '112', [1, 7, 3, 0], ['bier', 'eten', 'koffie'], { nl: 'gereedschap uitlenen', en: 'lending tools' }],
+  ['d-kofi', 'Kofi', '425', [4, 0, 0, 3], ['sporten', 'studeren', 'eten'], { nl: 'laptop aan de praat krijgen', en: 'getting laptops to work' }],
+  ['d-lotte', 'Lotte', '206', [0, 2, 2, 4, true], ['studeren', 'koffie'], { nl: 'teksten nalezen', en: 'proofreading' }],
+  ['d-arjun', 'Arjun', '323', [3, 7, 0, 2, true], ['eten', 'studeren', 'bier'], { nl: 'koken voor veel mensen', en: 'cooking for a crowd' }],
+  ['d-fenna', 'Fenna', '419', [1, 6, 3, 1], ['creatief', 'sporten'], { nl: 'haren knippen', en: 'cutting hair' }],
+  ['d-luca', 'Luca', '105', [1, 4, 1, 3], ['bier', 'koffie', 'eten'], { nl: 'pizzadeeg', en: 'pizza dough' }],
+  ['d-zoe', 'Zoë', '314', [4, 3, 0, 0], ['wandelen', 'creatief', 'koffie'], { nl: 'foto’s maken', en: 'taking photos' }],
+  ['d-emre', 'Emre', '226', [2, 0, 0, 4], ['sporten', 'wandelen'], { nl: 'verhuizen', en: 'moving house' }],
+  ['d-hanna', 'Hanna', '404', [0, 1, 3, 2], ['eten', 'studeren'], { nl: 'Duits oefenen', en: 'practising German' }],
+  ['d-omar', 'Omar', '128', [3, 4, 0, 1], ['koffie', 'bier'], { nl: 'pakketjes aannemen', en: 'taking in parcels' }],
+  ['d-sofie', 'Sofie', '329', [1, 2, 3, 3], ['wandelen', 'studeren'], { nl: 'een naaimachine lenen', en: 'borrowing a sewing machine' }],
 ]
 
 /** Dagen geleden ingetrokken, alleen voor wie nieuw is. */
@@ -141,6 +142,17 @@ export function demoData(now: number, settings: Settings = defaultSettings): Dat
 
 const isDemo = (id: string) => id.startsWith('d-')
 
+/** Woont er een demobewoner op jouw kamer, dan schuift die op naar een vrije kamer in de gang. */
+export function makeRoom(residents: Resident[]): Resident[] {
+  const mine = new Set(residents.filter((r) => !isDemo(r.id)).map((r) => r.room))
+  const taken = new Set(residents.map((r) => r.room))
+  return residents.map((r) => {
+    if (!isDemo(r.id) || !mine.has(r.room)) return r
+    const room = ALL_ROOMS.find((x) => hallOf(x) === hallOf(r.room) && !taken.has(x)) ?? r.room
+    return { ...r, room }
+  })
+}
+
 /**
  * Zet de demobewoners opnieuw klaar, zodat het huis niet uitgestorven is als je
  * een dag later terugkomt. Alles wat de bezoeker zelf deed blijft staan.
@@ -155,7 +167,7 @@ export function refreshDemo(data: Data, now: number): Data {
   return {
     ...data,
     demoAt: now,
-    residents: [...me, ...fresh.residents],
+    residents: makeRoom([...me, ...fresh.residents]),
     statuses: { ...fresh.statuses, ...Object.fromEntries(Object.entries(data.statuses).filter(([id]) => !isDemo(id))) },
     invites: [...data.invites.filter((i) => !isDemo(i.residentId)), ...fresh.invites.map(keepAnswer)],
     requests: [

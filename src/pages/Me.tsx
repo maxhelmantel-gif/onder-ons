@@ -1,10 +1,10 @@
 import { ChevronDown, ChevronRight, RefreshCw } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Person } from '../components/Person'
-import { RoomPicker } from '../components/RoomPicker'
+import { RoomField } from '../components/RoomField'
 import { TagPicker } from '../components/TagPicker'
 import { Button, Choice, Field, Sheet, Switch } from '../components/ui'
-import type { RoomId } from '../data/building'
+import { parseRoom, type RoomId } from '../data/building'
 import { store } from '../data/store'
 import { go, useData, useMe, useText, useUi } from '../lib/hooks'
 import { LOOK_SIZE, type LookPart } from '../lib/look'
@@ -134,11 +134,13 @@ export function Me() {
 function MoveSheet({ current, onClose }: { current: RoomId; onClose: () => void }) {
   const { t } = useText()
   const ui = useUi()
-  const [room, setRoom] = useState<RoomId>(current)
+  const [value, setValue] = useState('')
+  const [error, setError] = useState(false)
+  const room = parseRoom(value)
   return (
     <Sheet title={t.me.moveTitle} onClose={onClose} wide>
-      <div className="mt-4"><RoomPicker value={room} onChange={setRoom} /></div>
-      <Button className="mt-6 w-full" disabled={room === current} onClick={() => void store.updateProfile({ room }).then(() => { ui.toast(t.me.moved(room)); onClose() })}>{t.me.move}{room !== current && `: ${room}`}</Button>
+      <div className="mt-4"><RoomField value={value} error={error} onChange={(v) => { setValue(v); setError(false) }} /></div>
+      <Button className="mt-6 w-full" disabled={room === current} onClick={() => (room ? void store.updateProfile({ room }).then(() => { ui.toast(t.me.moved(room)); onClose() }) : setError(true))}>{t.me.move}</Button>
     </Sheet>
   )
 }

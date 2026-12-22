@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ALL_ROOMS, hallPlan } from './building'
+import { ALL_ROOMS, hallOf, hallPlan, parseRoom } from './building'
 import { createLocalStore } from './localStore'
 import { DAY, HOUR, MINUTE, NEW_DAYS, clash, isLit, isNew } from './rules'
 import type { FestusRequest } from './types'
@@ -14,7 +14,7 @@ function setup() {
   const open = () => createLocalStore(storage, () => now)
   return { open, storage, now: () => now, wait: (ms: number) => (now += ms) }
 }
-const newcomer = { code: 'delft2024 ', name: 'Robin', room: '2L-02', isNew: true }
+const newcomer = { code: 'delft2024 ', name: 'Robin', room: '210', isNew: true }
 
 describe('statussen', () => {
   it('gaan vanzelf uit en worden daarna echt weggegooid', async () => {
@@ -61,10 +61,31 @@ describe('nieuwe bewoners', () => {
 })
 
 describe('aanmelden', () => {
-  it('weigert een foute code en een bewoonde kamer', async () => {
+  it('weigert een foute code en een kamer die niet bestaat', async () => {
     const store = setup().open()
     await expect(store.signUp({ ...newcomer, code: 'FOUT' })).rejects.toThrow()
-    await expect(store.signUp({ ...newcomer, room: '2L-01' })).rejects.toThrow()
+    await expect(store.signUp({ ...newcomer, room: '431' })).rejects.toThrow()
+  })
+
+  it('laat je op elke kamer wonen; een demobewoner schuift op, ook na verversen', async () => {
+    const t = setup()
+    const store = t.open()
+    const me = await store.signUp({ ...newcomer, room: '212' })
+    const check = () => {
+      const { residents } = t.open().getSnapshot()
+      expect(residents.filter((r) => r.room === '212').map((r) => r.id)).toEqual([me.id])
+      const noor = residents.find((r) => r.name === 'Noor')!
+      expect(hallOf(noor.room)).toBe('2L')
+      expect(new Set(residents.map((r) => r.room)).size).toBe(residents.length)
+    }
+    check()
+    t.wait(DAY)
+    check()
+  })
+
+  it('begrijpt een kamernummer in elke schrijfwijze', () => {
+    for (const x of ['214', '0214', ' 2.14', '52-0214', '52 214']) expect(parseRoom(x)).toBe('214')
+    for (const x of ['', '14', '200', '231', '514', '2145', 'keuken']) expect(parseRoom(x)).toBeNull()
   })
 })
 
@@ -117,6 +138,7 @@ describe('Festus', () => {
 
 it('de plattegrond toont elke kamer van een gang één keer', () => {
   const { top, bottom } = hallPlan(2, 'L')
-  expect(top).toEqual(['2L-05', '2L-03', '2L-01'])
-  expect(bottom).toEqual(['2L-06', '2L-04', '2L-02'])
+  expect(top).toEqual(['201', '203', '205', '207', '209', '211', '213', '215'])
+  expect(bottom).toEqual(['202', '204', '206', '208', '210', '212', '214'])
+  expect(ALL_ROOMS.length).toBe(120)
 })
