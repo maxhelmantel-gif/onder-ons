@@ -1,0 +1,186 @@
+@import '@fontsource/noto-sans/latin-400.css';
+@import '@fontsource/noto-sans/latin-500.css';
+@import '@fontsource/noto-sans/latin-600.css';
+@import '@fontsource/zen-maru-gothic/latin-700.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-navy: #001772;
+  --color-navy-2: #0c2688;
+  --color-soft: #4c5a8f;
+  --color-line: #d3dcee;
+  --color-edge: #8391bd;
+  --color-sky: #eef2fa;
+  --color-sky-2: #dfe7f5;
+  --color-sun: #ebaa01;
+  --color-glow: #fde7ae;
+  --color-sage: #dcebdd;
+  --color-sage-ink: #1c5636;
+  --color-rose: #f8dfda;
+  --color-rose-ink: #8a2a1c;
+
+  --font-sans: 'Noto Sans', system-ui, sans-serif;
+  --font-round: 'Zen Maru Gothic', 'Noto Sans', system-ui, sans-serif;
+
+  --text-title: 2rem;
+  --text-title--line-height: 1.15;
+  --text-head: 1.375rem;
+  --text-head--line-height: 1.25;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.4;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.4;
+
+  --ease-calm: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    color: var(--color-navy);
+    background: var(--color-white);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-round);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  button,
+  [role='button'],
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+  .night :focus-visible {
+    outline-color: var(--color-sun);
+  }
+  ::selection {
+    background: var(--color-glow);
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid var(--color-edge);
+  border-radius: 0.75rem;
+  background: var(--color-white);
+  color: var(--color-navy);
+  font-size: 1rem;
+  &::placeholder {
+    color: #66739f;
+  }
+  &:focus {
+    border-color: var(--color-navy);
+    outline: 2px solid var(--color-navy);
+    outline-offset: -1px;
+  }
+}
+
+/* Gevel: dag en nacht delen één tekening. */
+.facade {
+  --wall: var(--color-sky);
+  --roof: #a9b7da;
+  --wall-line: var(--color-navy);
+  --pane: #cfd9ec;
+  --pane-line: #9aa8cd;
+  --shaft: #ffffff;
+  --cabin: var(--color-navy);
+  --cabin-line: #ffffff;
+  --thing: #5d6da6;
+}
+.facade.night {
+  --wall: #12309a;
+  --roof: #0a2590;
+  --wall-line: #6d83cf;
+  --pane: #061f80;
+  --pane-line: #4059b3;
+  --shaft: #061f80;
+  --cabin: #dfe7f5;
+  --cabin-line: #061f80;
+  --thing: #2d47a6;
+}
+.facade .pane {
+  transition: fill 240ms var(--ease-calm);
+}
+.facade .cabin {
+  transition: transform 700ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+@keyframes light-on {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  50% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+.light-on {
+  animation: light-on 420ms var(--ease-calm) both;
+}
+
+@keyframes from-above {
+  from { transform: translateY(-28px); opacity: 0; }
+}
+@keyframes from-below {
+  from { transform: translateY(28px); opacity: 0; }
+}
+.floor-up { animation: from-above 240ms var(--ease-calm); }
+.floor-down { animation: from-below 240ms var(--ease-calm); }
+
+@keyframes sheet-in {
+  from { transform: translateY(40px); opacity: 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+.sheet {
+  animation: sheet-in 220ms var(--ease-calm);
+}
+.sheet::backdrop {
+  background: rgb(0 23 114 / 0.38);
+  animation: fade-in 200ms ease-out;
+}
+
+@keyframes confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+.confetti {
+  animation: confetti 1500ms cubic-bezier(0.15, 0.7, 0.4, 1) both;
+}
+@keyframes ring-in {
+  from { transform: scale(0.8) rotate(-40deg); opacity: 0; }
+}
+.ring-in {
+  animation: ring-in 600ms var(--ease-calm) both;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+  .confetti { display: none; }
+}
