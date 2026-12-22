@@ -24,7 +24,7 @@ export function Building3D({ intro, myRoom, onPick, className = '' }: { intro?: 
     <div className={`overflow-hidden bg-navy ${className}`}>
       {failed ? drawing : (
         <Suspense fallback={null}>
-          <BuildingCanvas lit={lit} myRoom={myRoom} festusLit={festusLit} intro={intro} label={`${t.building.title}. ${t.home.lights(lights.length)}.`} onPick={onPick} onFail={() => setFailed(true)} />
+          <BuildingCanvas lit={lit} myRoom={myRoom} festusLit={festusLit} intro={intro} label={`${t.building.image}. ${t.home.lights(lights.length)}.`} onPick={onPick} onFail={() => setFailed(true)} />
         </Suspense>
       )}
     </div>

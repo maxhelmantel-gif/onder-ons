@@ -136,6 +136,7 @@ const nl = {
 
   building: {
     title: 'Wie woont waar?',
+    image: 'Het gebouw',
     floor: (n: number) => `Verdieping ${n}`,
     floorShort: 'Verdieping',
     lightsOn: (n: number) => (n === 0 ? 'Geen licht aan' : n === 1 ? '1 licht aan' : `${n} lichten aan`),
@@ -447,6 +448,7 @@ const en: Dict = {
 
   building: {
     title: 'Who lives where?',
+    image: 'The building',
     floor: (n) => `Floor ${n}`,
     floorShort: 'Floor',
     lightsOn: (n) => (n === 0 ? 'No lights on' : n === 1 ? '1 light on' : `${n} lights on`),
